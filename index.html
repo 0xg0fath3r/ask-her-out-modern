@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ask — Reimagined</title>
+  <meta name="description" content="A playful, modern way to ask someone out.">
+  <link rel="icon" href="Assets/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.2/lottie.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <main class="wrap">
+    <!-- PAGE 1 -->
+    <section id="page1" class="card page active">
+      <img class="hero-gif" src="Assets/love.gif" alt="love">
+      <h1>Will you be my girlfriend? 💕</h1>
+      <p class="sub">The start of something special.</p>
+      <div class="buttons" id="page1Buttons">
+        <button id="page1Yes" class="btn btn-yes">Yes 💖</button>
+        <button id="page1No" class="btn btn-no">No 😅</button>
+      </div>
+      <div class="byline">By Godfather</div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="page2" class="card page">
+      <img class="hero-gif" src="Assets/kiss.gif" alt="date">
+      <h1>Do you want to go on a date with me? 🍕🎬</h1>
+      <p class="sub">A little adventure — pick your answer.</p>
+      <div class="buttons" id="page2Buttons">
+        <button id="page2Yes" class="btn btn-yes">Yes 💘</button>
+        <button id="page2No" class="btn btn-no">No 😅</button>
+      </div>
+      <div id="page2Message" class="result hidden"></div>
+      <div class="byline">By Godfather</div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section id="page3" class="card page">
+      <h2>Pick a date for our date</h2>
+      <p class="sub">(You can try anything — we'll make it special)</p>
+      <form id="dateForm" class="date-form">
+        <label for="dateInput" class="sr-only">Choose date</label>
+        <input id="dateInput" type="date" required />
+        <label for="timeInput" class="sr-only">Choose time</label>
+        <input id="timeInput" type="time" required />
+        <button type="submit" class="btn btn-yes">Set date ✨</button>
+      </form>
+      <div class="byline">By Godfather</div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section id="page4" class="card page">
+      <img class="hero-gif" src="Assets/hug.gif" alt="hug">
+      <h1>It's a date! 🎉</h1>
+      <p id="finalText" class="sub">Can't wait to see you ❤️</p>
+      <div class="byline">By Godfather</div>
+    </section>
+
+    <!-- PAGE 5: Video memory -->
+    <section id="page5" class="card page">
+      <h2>A little memory</h2>
+      <p class="sub">I picked one of your favourite moments...</p>
+      <div class="video-wrap">
+        <video id="crushVideo1" class="media" controls preload="metadata" poster="Assets/African_beauty.jpg" data-base="African_beauty">
+          <source src="Assets/African_beauty.webm" type="video/webm">
+          <source src="Assets/African_beauty.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <button class="play-overlay" aria-label="Play video"></button>
+      </div>
+      <div class="buttons">
+        <button id="page5Yes" class="btn btn-yes">That made me smile 💗</button>
+        <button id="page5No" class="btn btn-no">So cute 😅</button>
+      </div>
+      <div class="byline">By Godfather</div>
+    </section>
+
+    <!-- PAGE 6: Another video -->
+    <section id="page6" class="card page">
+      <h2>One more</h2>
+      <p class="sub">A little surprise I saved for this moment.</p>
+      <div class="video-wrap">
+        <video id="crushVideo2" class="media" controls preload="metadata" poster="Assets/she_can_dance.jpg" data-base="she_can_dance">
+          <source src="Assets/she_can_dance.webm" type="video/webm">
+          <source src="Assets/she_can_dance.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <button class="play-overlay" aria-label="Play video"></button>
+      </div>
+      <div id="lottieWrapper" aria-hidden="true" class="lottie"></div>
+      <div class="byline">By Godfather</div>
+    </section>
+
+    <!-- PAGE 7: Question + Yes heart pulse -->
+    <section id="page7" class="card page">
+      <h1>Will you be mine forever? 💍</h1>
+      <p class="sub">A silly question for the bravest yes.</p>
+      <div class="buttons">
+        <button id="page7Yes" class="btn btn-yes">Yes — forever ❤️</button>
+        <button id="page7No" class="btn btn-no">Let's talk 😅</button>
+      </div>
+      <div class="heart-anim" aria-hidden="true">❤</div>
+    </section>
+  </main>
+  <!-- Sweet popup shown after first page Yes -->
+  <div id="sweetPopup" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sweetTitle" aria-describedby="sweetDesc">
+    <div class="modal-card">
+      <h2 id="sweetTitle">Oh, you're wonderful ✨</h2>
+      <p id="sweetDesc">You are so beautiful, kind, and every moment with you feels brighter. I feel lucky just thinking about you.</p>
+      <div class="modal-actions">
+        <button id="sweetOk" class="btn btn-yes">Aww 💖</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
